@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick and Morty</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Rick and Morty -- Personagens</h1>
+    <p id="contador"></p>
+    <input type="text" id="busca" placeholder="Filtrar por nome...">
+    <div id="cards"></div>
+
+    <script>
+        let todos = [];
+
+        async function  carregar() {
+            const res = await fetch('/personagens');
+            todos = await res.json();
+            exibir(todos);
+        }
+
+        function exibir(lista) {
+            document.getElementById('contador').textContent = 
+            'exibindo ' + lista.length + ' de ' + todos.length +'personagens';
+            document.getElementById('cards').innerHTML = lista.map(p => `
+            <div class="card">
+                <img src="${p.image}" alt="${p.name}">
+                <div class="info">
+                    <h3>${p.name}</h3>
+                    <p>${p.species}</p>
+                    </div>
+                    </div>
+                    `).join('');
+            
+        }
+
+        document.getElementById('busca').addEventListener('input',
+            function () {
+                const termo = this.value.toLowerCase();
+                exibir(todos.filter(p => p.name.toLowerCase().includes(termo)));
+            }
+        );
+        carregar();
+            
+        
+    </script>
+</body>
+</html>
